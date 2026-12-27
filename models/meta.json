@@ -1,0 +1,87 @@
+{
+  "target": "Loan Status",
+  "num_cols": [
+    "Age",
+    "Person Income",
+    "Employee Experience",
+    "Loan Amount",
+    "Loan interest Rate",
+    "Loan percentage",
+    "Credit History",
+    "Credit Score",
+    "Loan_to_Income",
+    "Income_per_Exp"
+  ],
+  "cat_cols": [
+    "Gender",
+    "Education",
+    "Home Onwership",
+    "Loan Intent",
+    "Previous Loan"
+  ],
+  "feature_cols": [
+    "Age",
+    "Gender",
+    "Education",
+    "Person Income",
+    "Employee Experience",
+    "Home Onwership",
+    "Loan Amount",
+    "Loan Intent",
+    "Loan interest Rate",
+    "Loan percentage",
+    "Credit History",
+    "Credit Score",
+    "Previous Loan",
+    "Loan_to_Income",
+    "Income_per_Exp"
+  ],
+  "best_params": {
+    "clf__n_estimators": 200,
+    "clf__min_samples_split": 10,
+    "clf__max_depth": null
+  },
+  "cat_options": {
+    "Gender": [
+      "female",
+      "male"
+    ],
+    "Education": [
+      "Associate",
+      "Bachelor",
+      "Doctorate",
+      "High School",
+      "Master"
+    ],
+    "Home Onwership": [
+      "MORTGAGE",
+      "OTHER",
+      "OWN",
+      "RENT"
+    ],
+    "Loan Intent": [
+      "DEBTCONSOLIDATION",
+      "EDUCATION",
+      "HOMEIMPROVEMENT",
+      "MEDICAL",
+      "PERSONAL",
+      "VENTURE"
+    ],
+    "Previous Loan": [
+      "No",
+      "Yes"
+    ]
+  },
+  "num_defaults": {
+    "Age": 26.0,
+    "Person Income": 67048.0,
+    "Employee Experience": 4.0,
+    "Loan Amount": 8000.0,
+    "Loan interest Rate": 11.01,
+    "Loan percentage": 0.12,
+    "Credit History": 4.0,
+    "Credit Score": 640.0,
+    "Loan_to_Income": 0.12332382370459766,
+    "Income_per_Exp": 15223.75
+  }
+}
