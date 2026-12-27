@@ -233,7 +233,38 @@ if page == "Loan Predictor":
     )
 
     model_choice = st.sidebar.selectbox("Choose ML Model", list(MODEL_FILES.keys()))
-    model = joblib.load(MODEL_FILES[model_choice])
+    @st.cache_resource
+def get_model(choice: str):
+    path = MODEL_FILES[choice]
+    try:
+        return joblib.load(path)
+    except Exception:
+        from sklearn.compose import ColumnTransformer
+        from sklearn.pipeline import Pipeline
+        from sklearn.impute import SimpleImputer
+        from sklearn.preprocessing import OneHotEncoder, StandardScaler
+        from sklearn.linear_model import LogisticRegression
+        from sklearn.tree import DecisionTreeClassifier
+        from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
+
+        X = df[meta["feature_cols"]]
+        y = df[meta["target"]]
+        prep = ColumnTransformer([
+            ("num", Pipeline([("imp", SimpleImputer(strategy="median")), ("sc", StandardScaler())]), meta["num_cols"]),
+            ("cat", Pipeline([("imp", SimpleImputer(strategy="most_frequent")), ("ohe", OneHotEncoder(handle_unknown="ignore"))]), meta["cat_cols"]),
+        ])
+        clf_map = {
+            "Random Forest (Tuned)": RandomForestClassifier(n_estimators=200, min_samples_split=10, max_depth=None, random_state=42, n_jobs=-1),
+            "Random Forest": RandomForestClassifier(n_estimators=100, random_state=42, n_jobs=-1),
+            "Gradient Boosting": GradientBoostingClassifier(n_estimators=100, random_state=42),
+            "Decision Tree": DecisionTreeClassifier(max_depth=12, random_state=42),
+            "Logistic Regression": LogisticRegression(max_iter=1000, random_state=42),
+        }
+        pipe = Pipeline([("prep", prep), ("clf", clf_map[choice])])
+        pipe.fit(X, y)
+        return pipe
+
+model = get_model(model_choice)
 
     # KPI Strip
     k1, k2, k3, k4 = st.columns(4)
